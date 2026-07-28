@@ -78,6 +78,41 @@ export default function Home() {
         </div>
       </section>
 
+      {/* FREE TOOL */}
+      <section className="sp" style={{ background: GRAY, borderTop: "0.5px solid #e8e8e8" }}>
+        <div className="container">
+          <div className="col-2g">
+            <div>
+              <div style={{ display: "inline-flex", alignItems: "center", gap: 8, border: "0.5px solid rgba(0,0,0,0.1)", borderRadius: 100, padding: "6px 16px 6px 8px", marginBottom: 28 }}>
+                <div style={{ width: 6, height: 6, borderRadius: "50%", background: HONEY }} />
+                <span style={{ fontSize: 11, fontWeight: 600, color: MUTED, letterSpacing: "0.06em", textTransform: "uppercase" }}>Free tool · No email required</span>
+              </div>
+              <h2 style={{ fontSize: "clamp(28px, 5vw, 52px)", fontWeight: 800, letterSpacing: "-0.04em", color: BLACK, lineHeight: 1.05, marginBottom: 20 }}>Where are you losing money without realizing it?</h2>
+              <p style={{ fontSize: 16, color: MUTED, lineHeight: 1.8, marginBottom: 32, maxWidth: 480 }}>
+                Answer a few quick questions about your pipeline, operations, and client retention. We calculate exactly where the leak is — and put a number on it.
+              </p>
+              <Link href="/tools/leak" style={{ display: "inline-block", background: HONEY, color: BLACK, fontSize: 14, fontWeight: 700, padding: "13px 26px", borderRadius: 10 }}>Find my revenue leak — it&apos;s free →</Link>
+            </div>
+            <div style={{ background: BLACK, borderRadius: 16, padding: "36px 32px" }}>
+              <p style={{ fontSize: 13, fontWeight: 600, color: "rgba(255,255,255,0.4)", marginBottom: 20 }}>Three modules, one report</p>
+              <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+                {[
+                  { label: "Revenue pipeline", accent: HONEY },
+                  { label: "Operations", accent: LAVEND },
+                  { label: "Retention", accent: "#7EC8A4" },
+                ].map((m) => (
+                  <div key={m.label} style={{ display: "flex", alignItems: "center", gap: 10, background: "rgba(255,255,255,0.06)", border: "0.5px solid rgba(255,255,255,0.12)", borderRadius: 10, padding: "12px 16px" }}>
+                    <div style={{ width: 8, height: 8, borderRadius: "50%", background: m.accent }} />
+                    <span style={{ fontSize: 13, color: "rgba(255,255,255,0.7)", fontWeight: 600 }}>{m.label}</span>
+                  </div>
+                ))}
+              </div>
+              <p style={{ fontSize: 12, color: "rgba(255,255,255,0.2)", marginTop: 16 }}>Takes ~90 seconds. Calculated from your own numbers.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* THREE PILLARS */}
       <section className="sp" style={{ background: "#080808" }}>
         <div className="container">

@@ -5,6 +5,8 @@ import Link from "next/link";
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [toolsOpen, setToolsOpen] = useState(false);
+  const [mobileToolsOpen, setMobileToolsOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -26,17 +28,23 @@ export default function Nav() {
           background: "rgba(8,8,8,0.98)",
           display: "flex", flexDirection: "column",
           justifyContent: "center", alignItems: "center", gap: 32,
+          overflowY: "auto", padding: "40px 0",
         }}>
-          {[
-            { href: "/services", label: "Services" },
-            { href: "/about", label: "About Us" },
-            { href: "/call", label: "Book a Call" },
-          ].map(({ href, label }) => (
-            <Link key={href} href={href} onClick={() => setMenuOpen(false)} style={{
-              fontSize: 28, fontWeight: 800, color: "#fff",
-              letterSpacing: "-0.03em",
-            }}>{label}</Link>
-          ))}
+          <Link href="/services" onClick={() => setMenuOpen(false)} style={{ fontSize: 28, fontWeight: 800, color: "#fff", letterSpacing: "-0.03em" }}>Services</Link>
+
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 20 }}>
+            <button onClick={() => setMobileToolsOpen((v) => !v)} style={{ background: "none", border: "none", cursor: "pointer", fontSize: 28, fontWeight: 800, color: "#fff", letterSpacing: "-0.03em", padding: 0, display: "flex", alignItems: "center", gap: 10 }}>
+              Tools <span style={{ fontSize: 18, color: "rgba(255,255,255,0.4)", transform: mobileToolsOpen ? "rotate(180deg)" : "none", transition: "transform 0.2s ease" }}>▾</span>
+            </button>
+            {mobileToolsOpen && (
+              <Link href="/tools/leak" onClick={() => setMenuOpen(false)} style={{ fontSize: 17, fontWeight: 600, color: "rgba(255,255,255,0.55)", letterSpacing: "-0.01em" }}>
+                → Revenue Leak Finder
+              </Link>
+            )}
+          </div>
+
+          <Link href="/about" onClick={() => setMenuOpen(false)} style={{ fontSize: 28, fontWeight: 800, color: "#fff", letterSpacing: "-0.03em" }}>About Us</Link>
+          <Link href="/call" onClick={() => setMenuOpen(false)} style={{ fontSize: 28, fontWeight: 800, color: "#fff", letterSpacing: "-0.03em" }}>Book a Call</Link>
         </div>
       )}
 
@@ -81,21 +89,66 @@ export default function Nav() {
             padding: "5px 6px",
             gap: 2,
           }}>
-            {[
-              { href: "/services", label: "Services" },
-              { href: "/about", label: "About Us" },
-            ].map(({ href, label }) => (
-              <Link key={href} href={href} style={{
+            <Link href="/services" style={{
+              fontSize: 14, fontWeight: 500,
+              color: dark ? "rgba(255,255,255,0.70)" : "rgba(0,0,0,0.70)",
+              letterSpacing: "-0.01em",
+              padding: "7px 20px",
+              borderRadius: 100,
+              whiteSpace: "nowrap" as const,
+            }}>
+              Services
+            </Link>
+
+            <div
+              onMouseEnter={() => setToolsOpen(true)}
+              onMouseLeave={() => setToolsOpen(false)}
+              style={{ position: "relative" }}
+            >
+              <button style={{
                 fontSize: 14, fontWeight: 500,
                 color: dark ? "rgba(255,255,255,0.70)" : "rgba(0,0,0,0.70)",
                 letterSpacing: "-0.01em",
                 padding: "7px 20px",
                 borderRadius: 100,
                 whiteSpace: "nowrap" as const,
+                background: "none", border: "none", cursor: "pointer",
+                display: "flex", alignItems: "center", gap: 6,
               }}>
-                {label}
-              </Link>
-            ))}
+                Tools <span style={{ fontSize: 10, opacity: 0.6 }}>▾</span>
+              </button>
+              {toolsOpen && (
+                <div style={{
+                  position: "absolute", top: "100%", left: 0, paddingTop: 8,
+                }}>
+                  <div style={{
+                    background: dark ? "#0f0f0f" : "#ffffff",
+                    border: dark ? "0.5px solid rgba(255,255,255,0.1)" : "0.5px solid rgba(0,0,0,0.1)",
+                    borderRadius: 12, padding: 6, minWidth: 200,
+                    boxShadow: "0 12px 32px rgba(0,0,0,0.18)",
+                  }}>
+                    <Link href="/tools/leak" onClick={() => setToolsOpen(false)} style={{
+                      display: "block", fontSize: 13.5, fontWeight: 600,
+                      color: dark ? "rgba(255,255,255,0.85)" : "rgba(0,0,0,0.75)",
+                      padding: "10px 14px", borderRadius: 8, whiteSpace: "nowrap" as const,
+                    }}>
+                      Revenue Leak Finder
+                    </Link>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <Link href="/about" style={{
+              fontSize: 14, fontWeight: 500,
+              color: dark ? "rgba(255,255,255,0.70)" : "rgba(0,0,0,0.70)",
+              letterSpacing: "-0.01em",
+              padding: "7px 20px",
+              borderRadius: 100,
+              whiteSpace: "nowrap" as const,
+            }}>
+              About Us
+            </Link>
           </div>
 
           {/* Desktop CTA */}
@@ -115,7 +168,7 @@ export default function Nav() {
           {/* Hamburger */}
           <button
             className="nav-hamburger"
-            onClick={() => setMenuOpen(!menuOpen)}
+            onClick={() => { setMenuOpen(!menuOpen); setMobileToolsOpen(false); }}
             style={{
               background: "none", border: "none", cursor: "pointer",
               padding: 8,
