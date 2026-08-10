@@ -3,6 +3,8 @@ import "./globals.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { Nunito, DM_Sans } from "next/font/google";
+import { GoogleAnalytics } from "@next/third-parties/google";
+import Script from "next/script";
 
 const nunito = Nunito({
   subsets: ["latin"],
@@ -54,7 +56,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Nav />
         <main style={{ flex: 1 }}>{children}</main>
         <Footer />
+        <Script id="hotjar" src="https://t.contentsquare.net/uxa/af1af0fbf8a67.js" strategy="afterInteractive" />
       </body>
+      <GoogleAnalytics gaId="G-K1VP0042H8" />
     </html>
   );
 }
