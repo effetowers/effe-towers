@@ -42,6 +42,9 @@ export const metadata: Metadata = {
     description: "We build automated systems that grow revenue, cut operational waste, and keep your best clients.",
     images: ["/og-image.png"],
   },
+  verification: {
+    google: "EsXQ5ozCImaQNDU4ouGCwnSg-BiczeDm8ju81NusmFY",
+  },
   robots: {
     index: true,
     follow: true,
