@@ -2,19 +2,22 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import { Nunito, DM_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import Script from "next/script";
 
-const nunito = Nunito({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
+// Self-hosted (variable) fonts so builds don't depend on fetching from Google Fonts.
+const nunito = localFont({
+  src: "./fonts/nunito-latin-wght-normal.woff2",
+  weight: "200 1000",
+  display: "swap",
   variable: "--font-nunito",
 });
 
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const dmSans = localFont({
+  src: "./fonts/dm-sans-latin-wght-normal.woff2",
+  weight: "100 1000",
+  display: "swap",
   variable: "--font-dm",
 });
 
